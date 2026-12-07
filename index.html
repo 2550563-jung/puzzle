@@ -116,9 +116,121 @@
   </div>
 </section>
 
+<!-- 함께 하기 -->
+<section id="multi" class="view" hidden>
+  <div class="play-head">
+    <button id="m-back" class="btn ghost">← 목록</button>
+    <h2>👥 함께 하기</h2>
+  </div>
+
+  <div id="m-entry" class="panel">
+    <label class="field">닉네임 <input type="text" id="m-name" maxlength="10" placeholder="이름을 입력하세요"></label>
+    <div class="row m-actions">
+      <button id="m-create" class="btn">방 만들기</button>
+      <span class="muted">또는</span>
+      <input type="text" id="m-code" maxlength="5" placeholder="방 코드" autocomplete="off">
+      <button id="m-join" class="btn ghost">참가</button>
+    </div>
+    <p id="m-msg" class="muted"></p>
+    <p class="muted">친구와 같은 방 코드로 들어오면 최대 5명이 함께 할 수 있어요. 협동은 한 판을 번갈아 한 번씩, 경쟁은 같은 퍼즐을 각자 풀어 순위를 겨뤄요.</p>
+  </div>
+
+  <div id="m-lobby" hidden>
+    <div class="panel">
+      <div class="room-head">
+        <span>방 코드 <b id="m-room-code" class="code"></b></span>
+        <span class="spacer"></span>
+        <button id="m-copy" class="btn ghost small">링크 복사</button>
+        <button id="m-leave" class="btn ghost small">나가기</button>
+      </div>
+      <ul id="m-players" class="players"></ul>
+    </div>
+
+    <div class="panel" id="m-settings">
+      <div class="row">
+        <span class="muted">모드</span>
+        <label class="check"><input type="radio" name="m-mode" value="coop" checked> 🤝 협동 (번갈아 한 번씩)</label>
+        <label class="check"><input type="radio" name="m-mode" value="race"> 🏁 경쟁 (먼저 완성)</label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="field">그림
+          <select id="m-src">
+            <option value="map">기본 맵 고르기</option>
+            <option value="random">랜덤 맵</option>
+            <option value="photo">내 사진</option>
+            <option value="text">텍스트</option>
+          </select>
+        </label>
+        <label class="field" id="m-map-wrap"><select id="m-map"></select></label>
+        <label class="field">가로 <select id="m-cols"></select></label>
+        <label class="field">세로 <select id="m-rows"></select></label>
+      </div>
+      <div id="m-photo-wrap" hidden style="margin-top:10px">
+        <input type="file" id="m-file" accept="image/*">
+        <span id="m-photo-state" class="muted"></span>
+      </div>
+      <div id="m-text-wrap" hidden style="margin-top:10px">
+        <textarea id="m-txt" rows="2" maxlength="100" placeholder="퍼즐에 넣을 글자">우리 같이
+맞추자!</textarea>
+        <div class="row" style="margin-top:8px">
+          <label class="field">글자색 <input type="color" id="m-txt-color" value="#ffffff"></label>
+          <label class="field">배경색 <input type="color" id="m-bg-color" value="#e17055"></label>
+          <label class="field">글꼴
+            <select id="m-txt-font">
+              <option value="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif">고딕</option>
+              <option value="'Noto Serif KR','Batang','AppleMyungjo',serif">명조</option>
+              <option value="'Jua','Comic Sans MS','Malgun Gothic',cursive">귀여운</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="m-txt-bold" checked> 굵게</label>
+        </div>
+      </div>
+    </div>
+    <div class="panel" id="m-summary" hidden></div>
+
+    <div class="controls">
+      <button id="m-start" class="btn big">시작</button>
+    </div>
+    <p id="m-wait" class="muted center"></p>
+  </div>
+
+  <div id="m-game" hidden>
+    <div id="m-banner" class="banner"></div>
+    <div class="stats">
+      <div><span class="lbl">내 이동</span><b id="m-moves">0</b></div>
+      <div><span class="lbl">시간</span><b id="m-time">00:00</b></div>
+      <div><span class="lbl" id="m-total-lbl">전체 이동</span><b id="m-total">0</b></div>
+    </div>
+    <div class="board-wrap">
+      <div id="mboard" class="board" aria-label="함께 푸는 퍼즐 판"></div>
+      <div id="m-peekimg" class="peek" hidden></div>
+      <div id="m-cd" class="countdown" hidden></div>
+      <div id="m-result" class="win" hidden>
+        <div class="win-card wide">
+          <div class="win-emoji" id="m-res-emoji">🏁</div>
+          <h3 id="m-res-title"></h3>
+          <div id="m-res-body"></div>
+          <div class="win-actions" id="m-res-actions"></div>
+        </div>
+      </div>
+    </div>
+    <ul id="m-progress" class="progress"></ul>
+    <div class="controls">
+      <label class="check"><input type="checkbox" id="m-num"> 숫자 표시</label>
+      <button id="m-peek" class="btn ghost">👁 원본 보기</button>
+      <button id="m-quit" class="btn ghost">나가기</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+
 <footer class="foot">그림은 모두 코드로 그린 일러스트예요 · 내 사진은 서버로 전송되지 않고 브라우저에서만 처리돼요</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 <script src="maps.js"></script>
 <script src="app.js"></script>
+<script src="mp.js"></script>
 </body>
 </html>

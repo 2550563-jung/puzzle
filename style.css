@@ -138,3 +138,35 @@ input[type=color] { width: 44px; height: 34px; border: 1px solid var(--line); bo
   .top h1 { font-size: 18px; }
   .board-wrap { width: 100%; }
 }
+
+/* ───────── 함께 하기 ───────── */
+.card.custom-card.alt { background: linear-gradient(135deg, #00b894, #55efc4); }
+.btn.small { padding: 6px 12px; font-size: 13px; }
+.center { text-align: center; }
+.spacer { flex: 1; }
+.m-actions input[type=text], #m-name { text-transform: none; }
+#m-code { width: 110px; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; text-align: center; }
+.room-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.code { font-size: 22px; letter-spacing: 4px; color: var(--accent); margin-left: 6px; }
+.players { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.players li { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--bg); border-radius: 10px; font-weight: 600; }
+.players .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.players .tag { font-size: 12px; color: var(--muted); font-weight: 500; }
+.banner { text-align: center; font-weight: 700; padding: 10px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); margin-bottom: 10px; }
+.banner.mine { background: var(--accent); color: #fff; border-color: var(--accent); animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(108, 92, 231, .25); } }
+.countdown { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 96px; font-weight: 800; color: #fff; background: rgba(30, 20, 70, .55); border-radius: 12px; text-shadow: 0 4px 16px rgba(0,0,0,.4); }
+.progress { list-style: none; margin: 14px auto 0; padding: 0; width: min(100%, 560px); display: flex; flex-direction: column; gap: 6px; }
+.progress li { display: grid; grid-template-columns: 90px 1fr auto; gap: 8px; align-items: center; font-size: 13px; }
+.progress .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+.progress .bar { height: 10px; background: #e6e2f7; border-radius: 6px; overflow: hidden; }
+.progress .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .2s; }
+.progress li.turn .nm::before { content: '▶ '; color: var(--accent); }
+.progress li.gone { opacity: .45; }
+.win-card.wide { min-width: 78%; max-height: 92%; overflow: auto; }
+.res-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 12px; }
+.res-table th, .res-table td { padding: 5px 6px; text-align: center; border-bottom: 1px solid var(--line); }
+.res-table td:nth-child(2) { text-align: left; font-weight: 700; }
+.res-table tr.me td { background: #f1eeff; }
+.badge { font-size: 11px; background: #ffe14d; color: #5a4300; border-radius: 8px; padding: 1px 6px; margin-left: 4px; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: rgba(30, 24, 60, .92); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; z-index: 20; max-width: 90%; text-align: center; }
