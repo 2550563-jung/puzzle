@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림 맞추기 슬라이딩 퍼즐</title>
+<meta name="description" content="50개의 테마 그림을 맞추고, 내 사진이나 글자로 나만의 슬라이딩 퍼즐을 만들어 보세요.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="home-link" role="button" tabindex="0">🧩 슬라이딩 퍼즐</h1>
+  <div id="clear-count" class="clear-count"></div>
+</header>
+
+<!-- 목록 -->
+<main id="gallery" class="view">
+  <div class="intro">
+    <p>그림 조각을 밀어서 원래 그림을 완성하세요. 빈칸 옆의 조각을 누르거나 방향키를 사용합니다.</p>
+  </div>
+  <div id="chips" class="chips"></div>
+  <div id="grid" class="grid"></div>
+</main>
+
+<!-- 플레이 -->
+<section id="play" class="view" hidden>
+  <div class="play-head">
+    <button id="back" class="btn ghost">← 목록</button>
+    <h2 id="play-title"></h2>
+  </div>
+  <div class="stats">
+    <div><span class="lbl">이동</span><b id="st-moves">0</b></div>
+    <div><span class="lbl">시간</span><b id="st-time">00:00</b></div>
+    <div><span class="lbl">최고 기록</span><b id="st-best">-</b></div>
+  </div>
+  <div class="board-wrap">
+    <div id="board" class="board" aria-label="퍼즐 판"></div>
+    <div id="peek" class="peek" hidden></div>
+    <div id="win" class="win" hidden>
+      <div class="win-card">
+        <div class="win-emoji">🎉</div>
+        <h3>완성!</h3>
+        <p id="win-text"></p>
+        <div class="win-actions">
+          <button id="win-again" class="btn">다시 하기</button>
+          <button id="win-list" class="btn ghost">목록으로</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="shuffle" class="btn">🔀 다시 섞기</button>
+    <button id="peek-btn" class="btn ghost">👁 원본 보기</button>
+    <label class="check"><input type="checkbox" id="show-num"> 숫자 표시</label>
+  </div>
+  <div class="controls size-ctl">
+    <span>조각 수</span>
+    <label>가로 <select id="sel-cols"></select></label>
+    <label>세로 <select id="sel-rows"></select></label>
+    <span id="piece-total" class="muted"></span>
+  </div>
+</section>
+
+<!-- 커스텀 -->
+<section id="custom" class="view" hidden>
+  <div class="play-head">
+    <button id="custom-back" class="btn ghost">← 목록</button>
+    <h2>✨ 커스텀 퍼즐 만들기</h2>
+  </div>
+  <div class="tabs">
+    <button class="tab active" data-tab="image">🖼 이미지</button>
+    <button class="tab" data-tab="text">✏️ 텍스트</button>
+  </div>
+
+  <div id="tab-image" class="panel">
+    <label class="file-drop" id="drop">
+      <input type="file" id="file" accept="image/*">
+      <span>사진을 선택하거나 여기로 끌어 놓으세요</span>
+      <small>정사각형으로 가운데를 기준으로 잘라서 사용해요</small>
+    </label>
+  </div>
+
+  <div id="tab-text" class="panel" hidden>
+    <label class="field">내용 (줄바꿈 가능)
+      <textarea id="txt" rows="3" maxlength="200" placeholder="예) 생일 축하해!">퍼즐
+맞추기</textarea>
+    </label>
+    <div class="row">
+      <label class="field">글자색 <input type="color" id="txt-color" value="#ffffff"></label>
+      <label class="field">배경색 <input type="color" id="bg-color" value="#6c5ce7"></label>
+      <label class="field">글꼴
+        <select id="txt-font">
+          <option value="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif">고딕</option>
+          <option value="'Noto Serif KR','Batang','AppleMyungjo',serif">명조</option>
+          <option value="'Jua','Comic Sans MS','Malgun Gothic',cursive">귀여운</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="txt-bold" checked> 굵게</label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <label class="field">가로 조각 <select id="c-cols"></select></label>
+      <label class="field">세로 조각 <select id="c-rows"></select></label>
+      <span id="c-total" class="muted"></span>
+    </div>
+  </div>
+
+  <div class="preview-wrap">
+    <canvas id="preview" width="400" height="400"></canvas>
+    <div id="preview-empty" class="preview-empty">이미지를 선택하면 미리보기가 나와요</div>
+  </div>
+  <div class="controls">
+    <button id="custom-start" class="btn big" disabled>퍼즐 시작</button>
+  </div>
+</section>
+
+<footer class="foot">그림은 모두 코드로 그린 일러스트예요 · 내 사진은 서버로 전송되지 않고 브라우저에서만 처리돼요</footer>
+
+<script src="maps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
